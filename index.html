@@ -1,0 +1,1255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Hosted Meetings Playbook — How Shoptalk, HLTH, Fintech Meetup &amp; HumanX Industrialized 1:1 B2B Matchmaking</title>
+  <meta name="description" content="Complete operational playbook, verbatim contract mechanics, exact 3-day schedule, P&amp;L calculator, tech stack comparison, and primary sources to run Hyve/Shoptalk's double opt-in 15-minute Hosted Meetings model." />
+  <style>
+    :root {
+      --bg: #fafaf8;
+      --surface: #ffffff;
+      --surface-muted: #f2f3ef;
+      --ink: #121619;
+      --ink-secondary: #3f4752;
+      --ink-muted: #5f6976;
+      --border: #dfe2dc;
+      --border-strong: #c4c9c0;
+      --brand: #1d4ed8;
+      --brand-hover: #1e40af;
+      --brand-soft: #eff4ff;
+      --emerald: #047857;
+      --emerald-soft: #ecfdf5;
+      --amber: #b45309;
+      --amber-soft: #fffbeb;
+      --rose: #be123c;
+      --rose-soft: #fff1f2;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 17px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: var(--brand);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      text-decoration-thickness: 1px;
+    }
+    a:hover { color: var(--brand-hover); }
+
+    /* Sticky Top Navigation */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(250, 250, 248, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0.7rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    .brand-title {
+      font-weight: 700;
+      font-size: 0.98rem;
+      color: var(--ink);
+      text-decoration: none;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+    }
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.25rem 0.9rem;
+      align-items: center;
+    }
+    .nav-links a {
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--ink-secondary);
+      text-decoration: none;
+      padding: 0.25rem 0;
+      border-bottom: 2px solid transparent;
+    }
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--brand);
+      border-bottom-color: var(--brand);
+    }
+    .mobile-nav-toggle {
+      display: none;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      padding: 0.35rem 0.7rem;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1.25rem 5rem;
+    }
+
+    /* Header / Masthead */
+    .masthead {
+      padding: 2.5rem 0 2rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .eyebrow {
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--brand);
+      font-weight: 600;
+      margin-bottom: 0.6rem;
+    }
+    h1 {
+      font-size: clamp(1.9rem, 3.6vw, 2.75rem);
+      line-height: 1.15;
+      letter-spacing: -0.025em;
+      margin: 0 0 0.85rem;
+      max-width: 26ch;
+    }
+    .lead {
+      font-size: 1.1rem;
+      color: var(--ink-secondary);
+      max-width: 72ch;
+      margin: 0 0 1.5rem;
+    }
+
+    /* Compact KPI Strip (aligned rows, no bloated cards) */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    .kpi-cell {
+      padding: 1rem 1.15rem;
+      border-right: 1px solid var(--border);
+    }
+    .kpi-cell:last-child { border-right: none; }
+    .kpi-val {
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      color: var(--ink);
+    }
+    .kpi-label {
+      font-size: 0.86rem;
+      color: var(--ink-muted);
+      margin-top: 0.25rem;
+      line-height: 1.35;
+    }
+
+    /* Sections */
+    section {
+      padding: 2.5rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+    section:last-of-type { border-bottom: none; }
+    .section-head {
+      margin-bottom: 1.4rem;
+    }
+    .section-kicker {
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-muted);
+      margin-bottom: 0.25rem;
+    }
+    h2 {
+      font-size: clamp(1.4rem, 2.4vw, 1.85rem);
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      margin: 0 0 0.5rem;
+    }
+    h3 {
+      font-size: 1.15rem;
+      line-height: 1.3;
+      margin: 1.5rem 0 0.5rem;
+      letter-spacing: -0.01em;
+    }
+    p { margin: 0 0 0.9rem; }
+    ul, ol { margin: 0 0 1rem; padding-left: 1.35rem; }
+    li { margin-bottom: 0.4rem; }
+
+    /* Callouts */
+    .callout {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1rem 1.25rem;
+      margin: 1.25rem 0;
+    }
+    .callout-brand { background: var(--brand-soft); border-color: #bfdbfe; }
+    .callout-amber { background: var(--amber-soft); border-color: #fde68a; }
+    .callout-emerald { background: var(--emerald-soft); border-color: #a7f3d0; }
+    .callout-title {
+      font-weight: 700;
+      font-size: 0.95rem;
+      margin-bottom: 0.35rem;
+      color: var(--ink);
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface);
+      margin: 1rem 0 1.25rem;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.95rem;
+      text-align: left;
+    }
+    th {
+      background: var(--surface-muted);
+      font-weight: 600;
+      color: var(--ink);
+      padding: 0.7rem 0.9rem;
+      border-bottom: 1px solid var(--border-strong);
+      white-space: nowrap;
+    }
+    td {
+      padding: 0.7rem 0.9rem;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+      color: var(--ink-secondary);
+    }
+    tr:last-child td { border-bottom: none; }
+    td strong, td b { color: var(--ink); }
+    .num { font-family: var(--mono); font-size: 0.9rem; white-space: nowrap; }
+    .tag {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      padding: 0.12rem 0.45rem;
+      border-radius: 4px;
+      background: var(--surface-muted);
+      color: var(--ink);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .tag-blue { background: var(--brand-soft); color: var(--brand); }
+    .tag-green { background: var(--emerald-soft); color: var(--emerald); }
+    .tag-amber { background: var(--amber-soft); color: var(--amber); }
+    .tag-rose { background: var(--rose-soft); color: var(--rose); }
+
+    /* Two-column layout */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+      align-items: start;
+    }
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.25rem 1.35rem;
+    }
+    .panel h3 { margin-top: 0; }
+
+    /* Interactive Calculator & Timeline Controls */
+    .calc-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+      gap: 1.5rem;
+      align-items: start;
+    }
+    .control-group {
+      margin-bottom: 1rem;
+    }
+    .control-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.75rem;
+      margin-bottom: 0.3rem;
+    }
+    .control-row label {
+      font-size: 0.93rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .control-val {
+      font-family: var(--mono);
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--brand);
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--brand);
+      cursor: pointer;
+    }
+    input[type="date"] {
+      font-family: var(--mono);
+      font-size: 0.95rem;
+      padding: 0.45rem 0.7rem;
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      background: var(--surface);
+      color: var(--ink);
+    }
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.15rem;
+    }
+    .btn {
+      font-family: var(--sans);
+      font-size: 0.86rem;
+      font-weight: 600;
+      padding: 0.4rem 0.75rem;
+      border-radius: 6px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink);
+      cursor: pointer;
+    }
+    .btn:hover { background: var(--surface-muted); }
+    .btn.active {
+      background: var(--brand);
+      border-color: var(--brand);
+      color: #ffffff;
+    }
+
+    .output-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    .output-table td {
+      padding: 0.55rem 0.25rem;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.95rem;
+    }
+    .output-table tr:last-child td { border-bottom: none; }
+    .output-table td:last-child {
+      text-align: right;
+      font-family: var(--mono);
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .output-highlight td {
+      font-size: 1.05rem;
+      padding-top: 0.8rem;
+      padding-bottom: 0.8rem;
+      color: var(--emerald) !important;
+      border-top: 2px solid var(--border-strong);
+    }
+
+    /* Timeline List */
+    .timeline-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.85rem;
+      margin-bottom: 1.25rem;
+      padding: 0.9rem 1.1rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+    .timeline-controls label { font-weight: 600; font-size: 0.94rem; }
+
+    /* Daily Schedule Visual Grid */
+    .day-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+    }
+    .day-col {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1rem 1.1rem;
+    }
+    .day-title {
+      font-weight: 700;
+      font-size: 1rem;
+      padding-bottom: 0.5rem;
+      margin-bottom: 0.7rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .slot {
+      padding: 0.5rem 0.65rem;
+      border-radius: 6px;
+      margin-bottom: 0.5rem;
+      font-size: 0.88rem;
+      border: 1px solid var(--border);
+      background: var(--bg);
+    }
+    .slot-meetup {
+      background: var(--brand-soft);
+      border-color: #93c5fd;
+    }
+    .slot-tabletalk {
+      background: var(--amber-soft);
+      border-color: #fcd34d;
+    }
+    .slot-time {
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .slot-name { font-weight: 600; color: var(--ink); margin-top: 0.1rem; }
+    .slot-detail { font-size: 0.83rem; color: var(--ink-secondary); margin-top: 0.1rem; }
+
+    /* Quote Block */
+    blockquote {
+      margin: 1rem 0;
+      padding: 0.85rem 1.15rem;
+      border-left: 3px solid var(--brand);
+      background: var(--surface);
+      color: var(--ink-secondary);
+      font-size: 0.96rem;
+    }
+    blockquote cite {
+      display: block;
+      margin-top: 0.45rem;
+      font-style: normal;
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 2rem 0 0;
+      color: var(--ink-muted);
+      font-size: 0.88rem;
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+      .kpi-cell:nth-child(2) { border-right: none; }
+      .kpi-cell:nth-child(1), .kpi-cell:nth-child(2) { border-bottom: 1px solid var(--border); }
+      .two-col, .calc-grid, .day-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 720px) {
+      body { font-size: 16px; }
+      .mobile-nav-toggle { display: inline-block; }
+      .nav-links {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        align-items: flex-start;
+        padding-top: 0.6rem;
+        border-top: 1px solid var(--border);
+      }
+      .nav-links.open { display: flex; }
+      .topbar-inner { flex-wrap: wrap; }
+      .kpi-grid { grid-template-columns: 1fr; }
+      .kpi-cell { border-right: none; border-bottom: 1px solid var(--border); }
+      .kpi-cell:last-child { border-bottom: none; }
+    }
+  </style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a href="#top" class="brand-title">Hosted Meetings Playbook</a>
+    <button class="mobile-nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav">Sections ▾</button>
+    <nav class="nav-links" id="mainNav" aria-label="Playbook sections">
+      <a href="#thesis">Mechanism</a>
+      <a href="#benchmarks">Benchmarks</a>
+      <a href="#schedule">3-Day Schedule</a>
+      <a href="#timeline">T-16w Timeline</a>
+      <a href="#contracts">Contracts &amp; Rules</a>
+      <a href="#calculator">P&amp;L Model</a>
+      <a href="#tech-ops">Tech &amp; Floor Ops</a>
+      <a href="#sources">Sources</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container" id="top">
+
+  <!-- MASTHEAD -->
+  <div class="masthead">
+    <div class="eyebrow">Conference Monetization Playbook · Primary-Source Breakdown</div>
+    <h1>Industrializing 1:1 Hosted Meetings</h1>
+    <p class="lead">
+      How Hyve Group &amp; Jon Weiner’s franchises (<strong>Shoptalk, Groceryshop, Fintech Meetup, HLTH, and HumanX</strong>) shifted B2B conference monetization from passive expo booths to five- and six-figure double opt-in 15-minute meeting packages—with verbatim contract mechanics, exact 3-day scheduling blocks, floor logistics, and an interactive P&amp;L model to run the same playbook.
+    </p>
+
+    <div class="kpi-grid" role="region" aria-label="Benchmark metrics">
+      <div class="kpi-cell">
+        <div class="kpi-val">50,000+</div>
+        <div class="kpi-label">15-min meetings per 3-day flagship (Shoptalk Spring &amp; Fintech Meetup)</div>
+      </div>
+      <div class="kpi-cell">
+        <div class="kpi-val">95% / 96%</div>
+        <div class="kpi-label">Meetings leading to follow-up / rated good or excellent (Shoptalk 2026)</div>
+      </div>
+      <div class="kpi-cell">
+        <div class="kpi-val">4 × 75 min</div>
+        <div class="kpi-label">Content-paused blocks = 16 slots (15m meeting + 5m transition)</div>
+      </div>
+      <div class="kpi-cell">
+        <div class="kpi-val">4× Rule</div>
+        <div class="kpi-label">Sponsors must request ≥4× purchased meetings to keep match rates high</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 1: CORE MECHANISM -->
+  <section id="thesis">
+    <div class="section-head">
+      <div class="section-kicker">01 · Core Economic Engine</div>
+      <h2>Why This Beats Passive Expo Booths</h2>
+    </div>
+
+    <p>
+      Traditional tech conferences sell <strong>floor space + hope</strong>: vendors spend $30K–$120K on a booth and pray qualified buyers walk past. The Shoptalk/Hyve Meetup engine replaces serendipity with a <strong>contractually enforced, two-sided marketplace</strong>:
+    </p>
+
+    <div class="two-col">
+      <div class="panel">
+        <h3>Supply Side: Vetted Buyers (Subsidized to $0 or Negative)</h3>
+        <ul>
+          <li><strong>Strict qualification:</strong> Director/VP/C-suite decision-makers actively evaluating or buying solutions (no consultants, agencies, or competing vendors).</li>
+          <li><strong>The incentive:</strong> 100% complimentary All-Access Pass (worth $2,595–$3,995) <em>plus</em> a <strong>$750–$1,500 travel &amp; hotel reimbursement</strong> for hitting meeting quotas.</li>
+          <li><strong>The commitment:</strong> Take <strong>8 × 15-minute 1:1 meetings</strong> (just 2 hours total across 3 days) or <strong>12+ meetings</strong> for "Super Buyer" travel stipends—during dedicated blocks when mainstage content pauses.</li>
+          <li><strong>The teeth:</strong> A <strong>$1 credit card authorization hold</strong> at registration unlocks full-ticket chargeback ($1,750–$3,995) for no-shows, a $250 late-cancellation fee, receipt-verified post-event payout, and multi-year blacklisting.</li>
+        </ul>
+      </div>
+
+      <div class="panel">
+        <h3>Demand Side: Sponsors / Vendors (High-Yield Packages)</h3>
+        <ul>
+          <li><strong>Pay-per-meeting economics:</strong> Sponsors pay upfront for guaranteed hosted meeting bundles (<code>Number of Meetings × Price Per Meeting</code>), typically <strong>10–50+ meetings</strong> bundled with sponsorships or standalone tiers ($15K–$200K+).</li>
+          <li><strong>Zero wasted slots (Double Opt-In):</strong> No meeting is ever scheduled unless <em>both</em> buyer and vendor explicitly opt in via the platform 1–2 weeks pre-event.</li>
+          <li><strong>No-show insurance (60-day reconciliation):</strong> If a buyer no-shows (or arrives late resulting in &lt;15 min), the organizer credits/refunds the uncompleted meeting within 60 days—removing vendor ROI anxiety and making the sale dramatically easier to close.</li>
+          <li><strong>Booth upsell flywheel:</strong> As SymphonyAI noted on Shoptalk’s sponsor page, vendors end up <em>doubling</em> booth size just to host 30–60 min follow-ups after 15-min Meetup intros.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="callout callout-brand">
+      <div class="callout-title">The Hidden Multiplier: Mainstage Content MUST Pause</div>
+      Every single Shoptalk Meetup block runs with <strong>zero competing keynotes or main tracks</strong>. If buyers have to choose between a Jensen Huang keynote and a vendor 1:1, no-show rates spike and the sponsor economics collapse. Pausing content is non-negotiable.
+    </div>
+  </section>
+
+  <!-- SECTION 2: BENCHMARKS -->
+  <section id="benchmarks">
+    <div class="section-head">
+      <div class="section-kicker">02 · Live Market Benchmarks</div>
+      <h2>How the 5 Flagship Programs Configure the Playbook</h2>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Program</th>
+            <th>Scale</th>
+            <th>Buyer Quota &amp; Slot</th>
+            <th>Buyer Incentive</th>
+            <th>Enforcement / Penalty</th>
+            <th>Tech Engine</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Shoptalk Spring</strong><br><span class="tag tag-blue">Hyve · Las Vegas</span></td>
+            <td>10,000+ attendees<br><strong>50,000+ meetings</strong><br>(90%+ retail adoption)</td>
+            <td>Up to <strong>8 × 15 min</strong><br>across 4 × 75-min blocks (3 days)</td>
+            <td>Free pass ($2,595 value) + travel/hotel stipend ($750–$1,000+)</td>
+            <td>$1 CC auth; &lt;50% completed = no stipend; 0 completed = full ticket charge; $250 cancel fee; blacklist</td>
+            <td>Proprietary Hyve Meetup (ex-Retail Meetup LLC)</td>
+          </tr>
+          <tr>
+            <td><strong>Groceryshop</strong><br><span class="tag tag-blue">Hyve · Las Vegas</span></td>
+            <td>4,000–5,000 attendees<br>11,000–25,000+ meetings</td>
+            <td>Up to <strong>8 × 15 min</strong><br>strictly 1:1 (no colleague combining)</td>
+            <td>Free pass ($2,595 value) + <strong>$1,000–$1,500</strong> travel/hotel stipend</td>
+            <td>Same Hyve terms; $1,750–$2,595 no-show chargeback; 30-day receipts / 90-day payout</td>
+            <td>Proprietary Hyve Meetup</td>
+          </tr>
+          <tr>
+            <td><strong>Fintech Meetup</strong><br><span class="tag tag-blue">Hyve · Las Vegas</span></td>
+            <td>5,000+ attendees (40% C-suite)<br><strong>50,000–60,000+ meetings</strong></td>
+            <td><strong>8–16+ × 15 min</strong><br>+ TableTalks (5–8 peer roundtables)</td>
+            <td>Free/subsidized passes for Banks, Credit Unions &amp; vetted buyers</td>
+            <td>Double opt-in only; calendar lock; buyer compliance auditing</td>
+            <td>Proprietary Hyve Meetup</td>
+          </tr>
+          <tr>
+            <td><strong>HLTH Market Connect</strong><br><span class="tag tag-green">Hyve · Vegas &amp; EU</span></td>
+            <td>12,000+ (US)<br>VP/Dir+ payers, providers, systems</td>
+            <td><strong>6–8 × 15 min</strong> base;<br><strong>12+ meetings</strong> = Platinum / Super Buyer</td>
+            <td>Base: free pass ($3,500+);<br><strong>12+ Super Buyer: +$750 / €750 stipend</strong></td>
+            <td>Pass revocation or full-ticket chargeback; dedicated Market Connect Lounge tracking</td>
+            <td><strong>Grip MustMeet</strong> (AI scoring + mutual opt-in)</td>
+          </tr>
+          <tr>
+            <td><strong>HumanX SolutionBridge</strong><br><span class="tag tag-amber">Hyve · Vegas &amp; AMS</span></td>
+            <td>6,800+ (US, 60% VP+)<br>2,500+ (Amsterdam)</td>
+            <td><strong>4–8 × 15 min</strong><br>(8 curated meetings 2 weeks out)</td>
+            <td>Free All-Access Pass ($3,995 US / €2,299 EU)</td>
+            <td>Mandatory availability blocks; SolutionBridge Lounge check-in; pass chargeback for non-compliance</td>
+            <td><strong>Grip MustMeet</strong> + in-house AI stack</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="font-size:0.9rem; color:var(--ink-muted);">
+      Note: For an AI/developer/enterprise conference (e.g., 1,500–4,000 attendees), the <strong>HLTH / HumanX tiered model</strong> (free pass for 6–8 meetings, +$750–$1,000 travel stipend for 12+ "Super Buyer" meetings) is the easiest entry point because it lets you scale cash subsidies gradually while immediately monetizing sponsor packages.
+    </p>
+  </section>
+
+  <!-- SECTION 3: EXACT 3-DAY SCHEDULE -->
+  <section id="schedule">
+    <div class="section-head">
+      <div class="section-kicker">03 · Onsite Clockwork</div>
+      <h2>Exact 3-Day Schedule Architecture (From Shoptalk Spring 2027)</h2>
+    </div>
+
+    <p>
+      Extracted directly from Shoptalk Spring 2027’s live Mandalay Bay agenda (<code>L1, Bayside Ballroom A</code>). Notice the mathematical elegance: <strong>4 dedicated blocks × 75 minutes = 16 total slots</strong> (each slot is <strong>15 minutes + 5 minutes transition</strong>: <code>4×15 + 3×5 = 75 min</code>). A hosted buyer taking 8 meetings only fills half of those slots, while a 1-rep sponsor can execute up to 16 meetings across the 3 days.
+    </p>
+
+    <div class="day-grid">
+      <div class="day-col">
+        <div class="day-title">Day 1 (Monday) — Warm-up &amp; Block 1</div>
+        <div class="slot">
+          <div class="slot-time">7:30 AM – 9:00 AM</div>
+          <div class="slot-name">Registration &amp; Breakfast</div>
+          <div class="slot-detail">VIP Hosted Buyer Desk opens; arrival sweep flags any missing buyers 2h prior.</div>
+        </div>
+        <div class="slot slot-tabletalk">
+          <div class="slot-time">9:20 AM – 10:10 AM (50 min)</div>
+          <div class="slot-name">Tabletalks (Peer Roundtables)</div>
+          <div class="slot-detail">5–8 vetted buyers per table by topic. No vendors. Builds immediate buyer goodwill.</div>
+        </div>
+        <div class="slot">
+          <div class="slot-time">10:25 AM – 11:35 AM</div>
+          <div class="slot-name">Opening Keynotes</div>
+          <div class="slot-detail">10-minute buffer at 11:35–11:45 AM to walk from Mainstage to Meetup Arena.</div>
+        </div>
+        <div class="slot slot-meetup">
+          <div class="slot-time">11:45 AM – 1:00 PM (75 min)</div>
+          <div class="slot-name">MEETUP BLOCK #1 (Slots 1–4)</div>
+          <div class="slot-detail"><strong>Mainstage paused.</strong> 11:45–12:00 · 12:05–12:20 · 12:25–12:40 · 12:45–1:00.</div>
+        </div>
+        <div class="slot">
+          <div class="slot-time">12:30 PM – 2:30 PM / 2:10–4:10 PM</div>
+          <div class="slot-name">Rolling Lunch → Afternoon Tracks</div>
+          <div class="slot-detail">Buyers finish Block 1 and flow straight into Expo lunch &amp; sponsor follow-ups.</div>
+        </div>
+      </div>
+
+      <div class="day-col">
+        <div class="day-title">Day 2 (Tuesday) — Peak Volume (Blocks 2 &amp; 3)</div>
+        <div class="slot">
+          <div class="slot-time">7:30 AM – 9:00 AM</div>
+          <div class="slot-name">Breakfast &amp; Concierge Check</div>
+          <div class="slot-detail">Morning push alerts sent 30 min prior with exact table numbers.</div>
+        </div>
+        <div class="slot slot-meetup">
+          <div class="slot-time">9:15 AM – 10:30 AM (75 min)</div>
+          <div class="slot-name">MEETUP BLOCK #2 (Slots 5–8)</div>
+          <div class="slot-detail"><strong>Morning prime slot (highest attendance).</strong> 9:15–9:30 · 9:35–9:50 · 9:55–10:10 · 10:15–10:30.</div>
+        </div>
+        <div class="slot">
+          <div class="slot-time">10:45 AM – 4:15 PM</div>
+          <div class="slot-name">Keynotes, Tracks &amp; Expo Floor</div>
+          <div class="slot-detail">5.5 uninterrupted hours for content, booth demos, and deeper 30-min follow-ups.</div>
+        </div>
+        <div class="slot slot-meetup">
+          <div class="slot-time">4:30 PM – 5:45 PM (75 min)</div>
+          <div class="slot-name">MEETUP BLOCK #3 (Slots 9–12)</div>
+          <div class="slot-detail"><strong>Pre-party block.</strong> 4:30–4:45 · 4:50–5:05 · 5:10–5:25 · 5:30–5:45.</div>
+        </div>
+        <div class="slot">
+          <div class="slot-time">6:30 PM – 10:00 PM</div>
+          <div class="slot-name">Sponsored VIP Dinners &amp; Party</div>
+          <div class="slot-detail">Upsell: sponsors host 12–15 hosted buyers for private dinners (separate $25K–$50K tier).</div>
+        </div>
+      </div>
+
+      <div class="day-col">
+        <div class="day-title">Day 3 (Wednesday) — Closeout (Block 4)</div>
+        <div class="slot">
+          <div class="slot-time">8:30 AM – 10:30 AM</div>
+          <div class="slot-name">Morning Keynotes &amp; Tracks</div>
+          <div class="slot-detail">Later Meetup start protects against Day 2 party hangovers &amp; morning no-shows.</div>
+        </div>
+        <div class="slot slot-meetup">
+          <div class="slot-time">10:45 AM – 12:05 PM (80 min)</div>
+          <div class="slot-name">MEETUP BLOCK #4 (Slots 13–16)</div>
+          <div class="slot-detail"><strong>Final block before flights.</strong> 10:45–11:00 · 11:05–11:20 · 11:25–11:40 · 11:45–12:00 (+5m wrap).</div>
+        </div>
+        <div class="slot">
+          <div class="slot-time">12:05 PM – 1:30 PM</div>
+          <div class="slot-name">Lunch &amp; Feedback Survey Push</div>
+          <div class="slot-detail">Trigger automated meeting-evaluation survey immediately while meetings are fresh.</div>
+        </div>
+        <div class="slot">
+          <div class="slot-time">Post-Show Reconciliation</div>
+          <div class="slot-name">Audit Check-In Logs</div>
+          <div class="slot-detail">Cross-check QR/runner attendance logs against buyer stipends &amp; sponsor meeting counts.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="callout" style="margin-top:1.25rem;">
+      <div class="callout-title">Adapting to a 2-Day Conference</div>
+      If your event is 2 days instead of 3, run <strong>3 × 75-minute blocks (12 total slots)</strong>: Day 1 midday (<code>11:45 AM – 1:00 PM</code>), Day 2 morning (<code>9:15 AM – 10:30 AM</code>), and Day 2 afternoon (<code>3:15 PM – 4:30 PM</code>). Set the buyer minimum to <strong>6 meetings</strong> (50% of slots) and Super Buyer stipend to <strong>10 meetings</strong>.
+    </div>
+  </section>
+
+  <!-- SECTION 4: INTERACTIVE PRE/POST EVENT TIMELINE -->
+  <section id="timeline">
+    <div class="section-head">
+      <div class="section-kicker">04 · Master Operating Calendar</div>
+      <h2>Reverse-Engineered Pre-Event &amp; Post-Event Timeline</h2>
+    </div>
+
+    <div class="timeline-controls">
+      <label for="eventDateInput">Target Event Day 1:</label>
+      <input type="date" id="eventDateInput" value="2027-06-28" />
+      <span style="font-size:0.88rem; color:var(--ink-muted);">All milestone dates below auto-calculate relative to your Day 1.</span>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Offset</th>
+            <th>Calc. Date</th>
+            <th>Phase / Gate</th>
+            <th>Exact Operational Deliverables</th>
+          </tr>
+        </thead>
+        <tbody id="timelineBody">
+          <!-- Populated by JS -->
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- SECTION 5: VERBATIM CONTRACT & ENFORCEMENT PLAYBOOK -->
+  <section id="contracts">
+    <div class="section-head">
+      <div class="section-kicker">05 · Legal &amp; Enforcement Mechanics</div>
+      <h2>Verbatim Contract Rules (Shoptalk Spring 2027 Terms)</h2>
+    </div>
+
+    <p>
+      The difference between a 96%-rated $20M+ meetings business and a chaotic no-show disaster is <strong>contractual enforcement on both sides</strong>. Below are the exact clauses extracted from Shoptalk Spring 2027’s live Hosted Program Terms (revised May 28, 2026) and Sponsor Terms &amp; Conditions (Section 2 &amp; Schedule 1).
+    </p>
+
+    <div class="two-col">
+      <div class="panel">
+        <h3>A. Buyer Terms (8 Essential Clauses)</h3>
+        <ol>
+          <li><strong>$1 Credit Card Auth Hold at Registration:</strong> Buyers must put a card on file and authorize a $1 test charge + automatic chargeback of full ticket price (or $250 cancellation fee) on breach.</li>
+          <li><strong>No Combining Colleagues:</strong> <em>"We do not entertain requests to combine meetings with other individuals from your organization... each person must complete his or her own set of up to eight (8) one-to-one meetings."</em> Prevents 3 people from one company sharing 1 slot.</li>
+          <li><strong>50% Minimum Completion &amp; Onsite-Only Rule:</strong> Must complete ≥50% of scheduled meetings <em>onsite in the designated Hosted Area</em> to qualify for travel reimbursement (taking meetings offsite voids stipend). Picking up a badge and completing 0 meetings triggers full ticket chargeback.</li>
+          <li><strong>Cancellation &amp; Substitute Window:</strong> Must notify in writing ≥1 day prior and/or nominate an approved internal substitute. Cancelling without an approved substitute incurs a <strong>$250 fee</strong>; failing to notify ≥1 day prior triggers <strong>full ticket price chargeback</strong>.</li>
+          <li><strong>Employment Change Clawback:</strong> Leaving the qualifying company immediately revokes eligibility. Organizers reserve the right to communicate <em>exclusively via work email</em>.</li>
+          <li><strong>Receipt &amp; Feedback Gates (30 / 90 Rule):</strong> Reimbursement requires completing post-event evaluations for every meeting <em>and</em> uploading itemized receipts within <strong>30 days</strong> (eligible dates: Event -1 day to Event +1 day; no miles/points; shared receipts prorated). Payout window: up to <strong>90 days</strong>.</li>
+          <li><strong>Multi-Year Blacklist:</strong> Missing pre-event deadlines, unresponsiveness, or no-showing places the buyer on a blacklist barring future hosted eligibility.</li>
+          <li><strong>Post-Event Email Privacy Gate:</strong> Buyer email addresses are shared <strong>only after the event</strong> and <strong>only with sponsors they actually met or were scheduled to meet</strong>.</li>
+        </ol>
+      </div>
+
+      <div class="panel">
+        <h3>B. Sponsor Terms &amp; Schedule 1 Directives</h3>
+        <ol>
+          <li><strong>Upfront Pay-Per-Meeting Formula:</strong> <code>Meetings Payment = Number of Meetings × Price Per Meeting</code>, paid in full upon invoice. Sponsor tickets are <em>not</em> included unless separately bundled.</li>
+          <li><strong>The 4× Selection Mandate (Schedule 1b):</strong> Sponsors <em>must</em> request at least <strong>4× the number of meetings purchased</strong> (e.g., buy 25 meetings → request ≥100 buyers). Without this clause, picky sponsors under-request and blame the organizer for low fill rates.</li>
+          <li><strong>60-Day Post-Event Reconciliation:</strong> Organizers credit or refund uncompleted meetings within 60 days <em>only</em> if missed due to buyer no-show (including late arrival leaving &lt;15 min) or organizer scheduling error—never sponsor omission. Meetings taken with hosted buyers <em>outside</em> the zone still count toward completed totals.</li>
+          <li><strong>Refund Gated on Feedback (Schedule 1d):</strong> Every sponsor rep must submit post-event meeting evaluations; any no-show refund is held until feedback is complete.</li>
+          <li><strong>8 Hard Prohibitions (Schedule 1c — Termination Penalty):</strong>
+            <ul>
+              <li><strong>No pre-event outreach</strong> to matched hosted buyers.</li>
+              <li><strong>No unapproved extras</strong> brought into the 1:1 or Hosted Area.</li>
+              <li><strong>No starting early or running past 15 minutes.</strong></li>
+              <li><strong>No canceling</strong> accepted meetings (must send a registered substitute rep).</li>
+              <li><strong>No entering the Hosted Area</strong> outside official Meeting Times.</li>
+              <li><strong>No approaching / ambushing</strong> unmatched buyers inside the Hosted Area.</li>
+              <li><strong>No moving</strong> the scheduled time or table location.</li>
+              <li><strong>No contacting buyer no-shows</strong> after a missed slot.</li>
+            </ul>
+          </li>
+        </ol>
+      </div>
+    </div>
+
+    <blockquote>
+      "Select a minimum of four (4) times the number of meetings you have purchased for the number of Hosted Retailers &amp; Brands Attendees for potential meetings that you would like to have... Failure to provide feedback by the Refund Payment Date will delay any required refund until feedback has been completed."
+      <cite>— Verbatim from Shoptalk Spring 2027 Sponsor Terms &amp; Conditions, Schedule 1(b) &amp; 1(d)</cite>
+    </blockquote>
+  </section>
+
+  <!-- SECTION 6: INTERACTIVE P&L & CAPACITY CALCULATOR -->
+  <section id="calculator">
+    <div class="section-head">
+      <div class="section-kicker">06 · Interactive Economics &amp; Floor Capacity</div>
+      <h2>Hosted Meetings P&amp;L &amp; Floor-Space Simulator</h2>
+    </div>
+
+    <p>
+      Model your own conference’s hosted meetings economics. Typical B2B sponsor pricing runs <strong>$1,200–$2,000 per completed 15-minute meeting</strong> (often sold in bundles of 10, 20, or 30 meetings alongside sponsorships). Adjust the sliders or pick a conference size preset:
+    </p>
+
+    <div class="preset-row" role="group" aria-label="Conference presets">
+      <button class="btn active" data-preset="pilot">Pilot Launch (150 Buyers)</button>
+      <button class="btn" data-preset="mid">Scale-Up (400 Buyers · AI Eng Scale)</button>
+      <button class="btn" data-preset="flagship">Flagship (1,500 Buyers · HumanX/HLTH)</button>
+    </div>
+
+    <div class="calc-grid">
+      <div class="panel">
+        <h3>Program Inputs</h3>
+
+        <div class="control-group">
+          <div class="control-row">
+            <label for="buyersInput">Hosted Buyers Approved</label>
+            <span class="control-val" id="buyersVal">150</span>
+          </div>
+          <input type="range" id="buyersInput" min="50" max="2000" step="25" value="150" />
+        </div>
+
+        <div class="control-group">
+          <div class="control-row">
+            <label for="meetingsPerBuyerInput">Completed Meetings per Buyer</label>
+            <span class="control-val" id="meetingsPerBuyerVal">8</span>
+          </div>
+          <input type="range" id="meetingsPerBuyerInput" min="4" max="14" step="1" value="8" />
+        </div>
+
+        <div class="control-group">
+          <div class="control-row">
+            <label for="pricePerMeetingInput">Sponsor Price per Meeting (USD)</label>
+            <span class="control-val" id="pricePerMeetingVal">$1,500</span>
+          </div>
+          <input type="range" id="pricePerMeetingInput" min="600" max="3000" step="50" value="1500" />
+        </div>
+
+        <div class="control-group">
+          <div class="control-row">
+            <label for="stipendInput">Avg. Cash Travel Stipend per Buyer</label>
+            <span class="control-val" id="stipendVal">$750</span>
+          </div>
+          <input type="range" id="stipendInput" min="0" max="1500" step="50" value="750" />
+        </div>
+
+        <div class="control-group">
+          <div class="control-row">
+            <label for="blocksInput">75-Min Meetup Blocks (4 slots each)</label>
+            <span class="control-val" id="blocksVal">4 blocks (16 slots)</span>
+          </div>
+          <input type="range" id="blocksInput" min="2" max="5" step="1" value="4" />
+        </div>
+
+        <div class="control-group" style="margin-bottom:0;">
+          <div class="control-row">
+            <label for="noShowInput">Expected Buyer No-Show / Credit Rate</label>
+            <span class="control-val" id="noShowVal">8%</span>
+          </div>
+          <input type="range" id="noShowInput" min="0" max="25" step="1" value="8" />
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3>Projected Economics &amp; Logistics</h3>
+        <table class="output-table">
+          <tbody>
+            <tr>
+              <td>Total Scheduled Meetings</td>
+              <td id="outTotalMeetings">—</td>
+            </tr>
+            <tr>
+              <td>Net Completed (after no-show credit)</td>
+              <td id="outCompletedMeetings">—</td>
+            </tr>
+            <tr>
+              <td>Sponsor Request Pool Needed (4× Rule)</td>
+              <td id="outRequestsNeeded">—</td>
+            </tr>
+            <tr>
+              <td>Peak Simultaneous Tables Required</td>
+              <td id="outTables">—</td>
+            </tr>
+            <tr>
+              <td>Arena Floor Space (@ ~55 sq ft / table)</td>
+              <td id="outSqft">—</td>
+            </tr>
+            <tr>
+              <td>Floor Runners Needed (~1 per 20 tables)</td>
+              <td id="outRunners">—</td>
+            </tr>
+            <tr>
+              <td>Gross Hosted Meetings Revenue</td>
+              <td id="outGrossRev">—</td>
+            </tr>
+            <tr>
+              <td>Less: Buyer Cash Stipends</td>
+              <td id="outStipendCost">—</td>
+            </tr>
+            <tr>
+              <td>Less: Buyer F&amp;B / Badge Marginal Cost (~$350/ea)</td>
+              <td id="outMarginalCost">—</td>
+            </tr>
+            <tr>
+              <td>Less: Software, Tables, Signage &amp; Staffing (est.)</td>
+              <td id="outOpsCost">—</td>
+            </tr>
+            <tr class="output-highlight">
+              <td>Net Contribution Margin (ex. booth upsells)</td>
+              <td id="outNetMargin">—</td>
+            </tr>
+          </tbody>
+        </table>
+        <p style="font-size:0.84rem; color:var(--ink-muted); margin:0.75rem 0 0;">
+          *Excludes incremental sponsor booth upgrades and extra paid sponsor rep badges (Schedule 1a requires every sponsor rep taking meetings to hold a paid/sponsor pass).
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 7: TECH STACK & FLOOR OPS -->
+  <section id="tech-ops">
+    <div class="section-head">
+      <div class="section-kicker">07 · Software &amp; On-Site Execution</div>
+      <h2>Tech Stack (Build vs. Buy) &amp; Floor Operations Runbook</h2>
+    </div>
+
+    <h3>Matchmaking Software Options</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Platform</th>
+            <th>Used By</th>
+            <th>How It Works</th>
+            <th>Best Fit / Trade-offs</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Grip MustMeet</strong><br><span class="tag tag-green">Recommended Turnkey</span></td>
+            <td>HLTH Market Connect, HumanX SolutionBridge, Money20/20, Clarion</td>
+            <td>Participants rank profiles (<em>Must Meet / Nice to Meet / No</em>); automated constraint solver assigns exact time + table numbers across 1:1 &amp; group blocks.</td>
+            <td><strong>Fastest path to Year-1 execution.</strong> Quote-based enterprise pricing (typically $25K–$75K+ depending on scale). Battle-tested for hosted buyer compliance &amp; no-show auditing.</td>
+          </tr>
+          <tr>
+            <td><strong>Swapcard / Brella / Converve</strong></td>
+            <td>Mid-to-large B2B trade shows &amp; tech summits</td>
+            <td>AI profile recommendations + double opt-in request queues + table management + mobile calendar sync.</td>
+            <td>Lower entry cost than Grip MustMeet (often $10K–$35K), great if bundled with your primary event app; verify hosted-buyer quota &amp; auto-scheduling depth before signing.</td>
+          </tr>
+          <tr>
+            <td><strong>Custom Build</strong><br><span class="tag tag-amber">AI-Native / Full Ownership</span></td>
+            <td>Hyve Meetup (built as Retail Meetup LLC), HumanX’s in-house AI stack</td>
+            <td>Intake form → vector/LLM pre-ranking → 2-week request/opt-in portal → <strong>bipartite max-weight matching</strong> (Google OR-Tools CP-SAT / ILP solver with hard slot, table, rep-concurrency &amp; 4× rules).</td>
+            <td><strong>Highest long-term moat &amp; zero per-seat SaaS tax</strong> (HumanX’s in-house AI stack was explicitly cited as an acquisition driver by Hyve). Worth building if you already have engineering capacity and plan 2+ events/year.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Floor Operations &amp; Anti-No-Show Runbook</h3>
+    <div class="two-col">
+      <div class="panel">
+        <h3>Physical Arena Layout &amp; Pacing</h3>
+        <ul>
+          <li><strong>Numbered Grid Matrix:</strong> Rigid grid of 2-top café/bistro tables (not couches—keeps energy crisp) with <strong>6–8 ft center-to-center spacing</strong> for acoustic privacy.</li>
+          <li><strong>Overhead + Tall Table Signage:</strong> Hang aisle banners (e.g., <em>Tables 1–50</em>, <em>51–100</em>) and place tall double-sided table-number stanchions so participants locate seats in &lt;60 seconds.</li>
+          <li><strong>Audio Bell &amp; Countdown Clocks:</strong> Display giant digital countdown timers on perimeter screens. Trigger an unmistakable chime at <strong>minute 13</strong> (2-min warning) and <strong>minute 15</strong> (hard stop), followed by a <strong>5-minute transition countdown</strong>.</li>
+          <li><strong>No Unbadged Entry:</strong> Staff perimeter doors strictly during Meeting Times to enforce Schedule 1(c)—zero loitering, zero ambushing unmatched buyers.</li>
+        </ul>
+      </div>
+
+      <div class="panel">
+        <h3>The 3-Minute No-Show Protocol</h3>
+        <ul>
+          <li><strong>Isolated VIP Hosted Check-In:</strong> Separate badge pickup desk + Hospitality Lounge (premium coffee, Wi-Fi, luggage check, printed pocket itinerary).</li>
+          <li><strong>T-2 Hour Arrival Sweep:</strong> Check badge-scan telemetry 2 hours before Block 1. Concierge immediately texts/calls any hosted buyer who hasn't checked in yet.</li>
+          <li><strong>Floor Runners (1 per ~20 Tables):</strong> Equipped with tablets/QR scanners. At <strong>minute 3</strong> of any slot, empty seats are flagged live. Runner checks the VIP Lounge or pings the buyer via SMS; sponsor logs buyer no-show in real time to build an indisputable reconciliation audit trail.</li>
+          <li><strong>Real-Time Waitlist Backfill:</strong> Concierge desk keeps a "standby" list of extra vetted buyers/sponsors to backfill confirmed last-minute cancellations on the fly.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="callout callout-amber">
+      <div class="callout-title">Common Pitfalls to Avoid on Your First Run</div>
+      <ul style="margin-bottom:0;">
+        <li><strong>Under-vetting buyers:</strong> If sponsors pay $1,500/meeting and get matched with junior engineers or consultants with zero budget authority, renewal rates crater. Manually verify LinkedIn titles, company revenue/headcount, and active project scope before approving every hosted buyer.</li>
+        <li><strong>Skipping the $1 credit card hold:</strong> Without a card on file and explicit T&amp;Cs, free-ticket buyers treat meetings as optional and no-show rates jump from &lt;8% to 25–40%.</li>
+        <li><strong>Over-scheduling buyers:</strong> Cap baseline commitments at <strong>6–8 meetings across 2–3 days</strong> (2 hours total). Reserve 12+ meetings strictly for opt-in "Super Buyers" who actively want the cash travel stipend.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- SECTION 8: PRIMARY SOURCES -->
+  <section id="sources">
+    <div class="section-head">
+      <div class="section-kicker">08 · Primary Sources &amp; Reference Links</div>
+      <h2>Verified Source Directory</h2>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Source</th>
+            <th>What It Documents</th>
+            <th>Direct URL</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Shoptalk Spring Meetup Overview</strong></td>
+            <td>50,000+ meetings, 95% follow-up, 96% good/excellent rating, 3-step workflow (Profile → Requests → Opt-ins), content pause.</td>
+            <td><a href="https://spring.shoptalk.com/meetup" target="_blank" rel="noopener">spring.shoptalk.com/meetup</a></td>
+          </tr>
+          <tr>
+            <td><strong>Shoptalk Spring Hosted Buyer Terms</strong></td>
+            <td>Verbatim May 28, 2026 contract: 8×15m quota, $1 CC auth, 50% threshold, $250 cancel fee, full-ticket chargeback, 30d receipts / 90d payout, blacklist.</td>
+            <td><a href="https://spring.shoptalk.com/retailer-and-consumer-branded-hosted-terms" target="_blank" rel="noopener">spring.shoptalk.com/retailer-and-consumer-branded-hosted-terms</a></td>
+          </tr>
+          <tr>
+            <td><strong>Shoptalk Spring Sponsor Terms &amp; Schedule 1</strong></td>
+            <td>Verbatim Section 2 (<code>Meetings × Price</code>, 60-day no-show reconciliation) &amp; Schedule 1 (4× selection mandate, 8 hard prohibitions, feedback-gated refunds).</td>
+            <td><a href="https://spring.shoptalk.com/sponsor-terms-and-conditions" target="_blank" rel="noopener">spring.shoptalk.com/sponsor-terms-and-conditions</a></td>
+          </tr>
+          <tr>
+            <td><strong>Shoptalk Spring 2027 Live Agenda &amp; PDF</strong></td>
+            <td>Exact 4 × 75-min Meetup blocks in Bayside Ballroom A (Day 1 11:45–1:00, Day 2 9:15–10:30 &amp; 4:30–5:45, Day 3 10:45–12:05) + Tabletalks (9:20–10:10).</td>
+            <td><a href="https://spring.shoptalk.com/agenda" target="_blank" rel="noopener">spring.shoptalk.com/agenda</a> · <a href="https://hello.shoptalk.com/hubfs/STS27%20-%20Marketing/STS27%20Agenda%20PDF.pdf" target="_blank" rel="noopener">PDF Agenda</a></td>
+          </tr>
+          <tr>
+            <td><strong>Shoptalk Why Sponsor</strong></td>
+            <td>Sponsor ROI testimonials (including SymphonyAI doubling booth size for Meetup follow-ups) &amp; VIP dinner upsell tiers (12–15 buyers).</td>
+            <td><a href="https://spring.shoptalk.com/why-sponsor" target="_blank" rel="noopener">spring.shoptalk.com/why-sponsor</a></td>
+          </tr>
+          <tr>
+            <td><strong>HumanX SolutionBridge</strong></td>
+            <td>AI-vertical implementation: 8 × 15-min curated meetings 2 weeks out, free All-Access Pass for senior AI buyers, Mandalay Bay / RAI Amsterdam lounges.</td>
+            <td><a href="https://www.humanx.co/solutionbridge" target="_blank" rel="noopener">humanx.co/solutionbridge</a></td>
+          </tr>
+          <tr>
+            <td><strong>Fintech Meetup</strong></td>
+            <td>50,000+ double opt-in meetings across 5,000+ attendees (40% C-suite) + peer TableTalks architecture.</td>
+            <td><a href="https://fintechmeetup.com/" target="_blank" rel="noopener">fintechmeetup.com</a></td>
+          </tr>
+          <tr>
+            <td><strong>HLTH Market Connect</strong></td>
+            <td>Base free-pass tier (6–8 meetings) + Platinum "Super Buyer" travel stipend tier (12+ meetings → $750 / €750 reimbursement).</td>
+            <td><a href="https://www.hlth.com/usa/programs/market-connect" target="_blank" rel="noopener">hlth.com/usa/programs/market-connect</a></td>
+          </tr>
+          <tr>
+            <td><strong>Groceryshop</strong></td>
+            <td>Hosted Retailers &amp; Brands program mechanics ($1,000–$1,500 travel stipends, $2,595 standard brand rate, Mandalay Bay execution).</td>
+            <td><a href="https://groceryshop.com/" target="_blank" rel="noopener">groceryshop.com</a></td>
+          </tr>
+          <tr>
+            <td><strong>Grip MustMeet</strong></td>
+            <td>Enterprise AI matchmaking &amp; automated hosted-buyer scheduling engine used by HLTH, HumanX, and Money20/20.</td>
+            <td><a href="https://www.grip.events/solutions/mustmeet" target="_blank" rel="noopener">grip.events/solutions/mustmeet</a></td>
+          </tr>
+          <tr>
+            <td><strong>Hyve Group 2026 AI Acquisitions</strong></td>
+            <td>Strategic context: Hyve bringing hosted meetings &amp; Table Talks to RAISE Summit, Signal Week, MACHINA Summit, and HumanX under Ascend30.</td>
+            <td><a href="https://hyve.group/news/2026/hyve-establishes-ai-supervertical-with-acquisition-of-raise-summit,-machina-summit-and-signal-week/" target="_blank" rel="noopener">RAISE / Signal / MACHINA Release</a> · <a href="https://hyve.group/news/2026/acquisition-of-humanx-establishes-global-ai-event-platform/" target="_blank" rel="noopener">HumanX Release</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <footer>
+    Compiled Dec 2026 from live public program terms, agendas, and disclosures across Shoptalk, Groceryshop, Fintech Meetup, HLTH, HumanX, and Grip. Verify venue/legal counsel terms before executing credit-card authorization holds or travel stipends.
+  </footer>
+
+</main>
+
+<script>
+  // Mobile nav toggle
+  const navToggle = document.getElementById('navToggle');
+  const mainNav = document.getElementById('mainNav');
+  navToggle.addEventListener('click', () => {
+    const open = mainNav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  mainNav.querySelectorAll('a').forEach(a => {
+    a.addEventListener('click', () => {
+      mainNav.classList.remove('open');
+      navToggle.setAttribute('aria-expanded', 'false');
+    });
+  });
+
+  // Timeline generator
+  const timelineMilestones = [
+    { days: -112, offset: 'T − 16 Weeks', phase: 'Program Design & Sales Launch', detail: 'Lock 4×75-min no-content blocks on master agenda. Finalize sponsor meeting bundles (e.g., 10 / 25 / 50 meetings) & buyer T&Cs ($1 CC hold, 4× rule, 60d reconciliation).' },
+    { days: -84,  offset: 'T − 12 Weeks', phase: 'Hosted Buyer Recruiting Opens', detail: 'Launch "Apply for Free" buyer portal (work email required, LinkedIn + budget-authority vetting). Target 1.3× buyer buffer for natural attrition.' },
+    { days: -56,  offset: 'T − 8 Weeks',  phase: 'Sponsor Cutoff & Rep Roster', detail: 'Freeze hosted sponsor inventory (Shoptalk sets signage/ticket deadlines ~6 weeks out). Collect Sponsor Group Contacts, product descriptions & rep mobile numbers.' },
+    { days: -35,  offset: 'T − 5 Weeks',  phase: 'Step 1: Platform Profiles Open', detail: 'Welcome emails sent to all approved buyers & sponsors. Participants complete sourcing/selling intake survey, availability blocks, and Tabletalks topic rankings.' },
+    { days: -21,  offset: 'T − 3 Weeks',  phase: 'Step 2: Meeting Requests Open', detail: 'Directory unlocks. Sponsors submit ≥4× purchased meeting requests (Schedule 1b). Buyers browse & request vendors. Automated reminders every 48h.' },
+    { days: -14,  offset: 'T − 2 Weeks',  phase: 'Step 3: Double Opt-In Window', detail: 'Inbound requests open for review. Both sides mark "Relevant / Super Relevant" or decline. Hard registration cutoff for Meetup eligibility (~2.5–3 weeks pre-show).' },
+    { days: -7,   offset: 'T − 1 Week',   phase: 'Algorithm Run & Schedule Lock', detail: 'Matching solver runs (bipartite max-weight optimization). Personalized 15-min schedules + table numbers pushed to mobile app & calendar invites.' },
+    { days: -1,   offset: 'T − 1 Day',    phase: 'Cancellation Cutoff & Arena Build', detail: 'Final deadline for buyer substitution/cancellation without full ticket charge. Physical grid built, numbered stanchions placed, QR scanners & countdown clocks tested.' },
+    { days: 0,    offset: 'Day 1 – Day 3', phase: 'Live Execution (4 Blocks)', detail: 'Run 4×75-min content-paused blocks (16 slots) + peer Tabletalks. T-2h arrival sweep, 3-min runner no-show checks, live concierge backfill.' },
+    { days: 3,    offset: 'T + 3 Days',   phase: 'Post-Show Email Gate & Surveys', detail: 'Release buyer emails ONLY to sponsors they met/were scheduled with. Push mandatory meeting-evaluation survey to both buyers & sponsor reps.' },
+    { days: 30,   offset: 'T + 30 Days',  phase: 'Buyer Receipt Cutoff', detail: 'Hard deadline for buyers to submit itemized receipts (Event -1d to +1d only) + completed meeting feedback.' },
+    { days: 60,   offset: 'T + 60 Days',  phase: 'Sponsor Reconciliation & Credits', detail: 'Issue credits or refunds for audited buyer no-shows (<15 min) to sponsors who completed feedback surveys (Schedule 1d).' },
+    { days: 90,   offset: 'T + 90 Days',  phase: 'Buyer Stipend Payouts Complete', detail: 'Complete final ACH/wire travel reimbursements for buyers who met ≥50% (or 100% Super Buyer) compliance; update multi-year blacklist.' }
+  ];
+
+  function formatDate(baseDate, offsetDays) {
+    const d = new Date(baseDate.getTime());
+    d.setUTCDate(d.getUTCDate() + offsetDays);
+    return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+  }
+
+  function renderTimeline() {
+    const raw = document.getElementById('eventDateInput').value;
+    const base = raw ? new Date(raw + 'T00:00:00Z') : new Date('2027-06-28T00:00:00Z');
+    const tbody = document.getElementById('timelineBody');
+    tbody.innerHTML = timelineMilestones.map(m => `
+      <tr>
+        <td class="num"><strong>${m.offset}</strong></td>
+        <td class="num">${formatDate(base, m.days)}</td>
+        <td><strong>${m.phase}</strong></td>
+        <td>${m.detail}</td>
+      </tr>
+    `).join('');
+  }
+  document.getElementById('eventDateInput').addEventListener('change', renderTimeline);
+  renderTimeline();
+
+  // Interactive P&L Calculator
+  const inputs = {
+    buyers: document.getElementById('buyersInput'),
+    mpb: document.getElementById('meetingsPerBuyerInput'),
+    ppm: document.getElementById('pricePerMeetingInput'),
+    stipend: document.getElementById('stipendInput'),
+    blocks: document.getElementById('blocksInput'),
+    noshow: document.getElementById('noShowInput'),
+  };
+
+  const presets = {
+    pilot:    { buyers: 150,  mpb: 8,  ppm: 1400, stipend: 500,  blocks: 3, noshow: 8 },
+    mid:      { buyers: 400,  mpb: 8,  ppm: 1600, stipend: 750,  blocks: 4, noshow: 8 },
+    flagship: { buyers: 1500, mpb: 10, ppm: 1800, stipend: 1000, blocks: 4, noshow: 6 }
+  };
+
+  const fmtUSD = n => '$' + Math.round(n).toLocaleString('en-US');
+  const fmtInt = n => Math.round(n).toLocaleString('en-US');
+
+  function updateCalc() {
+    const buyers = +inputs.buyers.value;
+    const mpb = +inputs.mpb.value;
+    const ppm = +inputs.ppm.value;
+    const stipend = +inputs.stipend.value;
+    const blocks = +inputs.blocks.value;
+    const noshow = +inputs.noshow.value / 100;
+
+    document.getElementById('buyersVal').textContent = fmtInt(buyers);
+    document.getElementById('meetingsPerBuyerVal').textContent = mpb;
+    document.getElementById('pricePerMeetingVal').textContent = fmtUSD(ppm);
+    document.getElementById('stipendVal').textContent = fmtUSD(stipend);
+    document.getElementById('blocksVal').textContent = `${blocks} blocks (${blocks * 4} slots)`;
+    document.getElementById('noShowVal').textContent = `${Math.round(noshow * 100)}%`;
+
+    const totalSlots = blocks * 4;
+    const scheduledMeetings = buyers * mpb;
+    const completedMeetings = Math.round(scheduledMeetings * (1 - noshow));
+    const requestsNeeded = scheduledMeetings * 4;
+    // Peak simultaneous tables: average per slot * 1.15 peak buffer
+    const peakTables = Math.ceil((scheduledMeetings / totalSlots) * 1.15);
+    const sqft = peakTables * 55;
+    const runners = Math.max(2, Math.ceil(peakTables / 20));
+
+    const grossRev = completedMeetings * ppm;
+    // Assume ~88% of buyers actually claim/qualify for full stipend
+    const stipendCost = buyers * stipend * 0.88;
+    const marginalCost = buyers * 350;
+    // Platform + tables/signage/AV/runners estimate
+    const opsCost = 22000 + (peakTables * 180) + (runners * 1200);
+    const netMargin = grossRev - stipendCost - marginalCost - opsCost;
+    const marginPct = grossRev > 0 ? Math.round((netMargin / grossRev) * 100) : 0;
+
+    document.getElementById('outTotalMeetings').textContent = fmtInt(scheduledMeetings);
+    document.getElementById('outCompletedMeetings').textContent = fmtInt(completedMeetings);
+    document.getElementById('outRequestsNeeded').textContent = fmtInt(requestsNeeded) + ' requests';
+    document.getElementById('outTables').textContent = fmtInt(peakTables) + ' tables';
+    document.getElementById('outSqft').textContent = fmtInt(sqft) + ' sq ft';
+    document.getElementById('outRunners').textContent = fmtInt(runners) + ' runners + concierge';
+    document.getElementById('outGrossRev').textContent = fmtUSD(grossRev);
+    document.getElementById('outStipendCost').textContent = '−' + fmtUSD(stipendCost);
+    document.getElementById('outMarginalCost').textContent = '−' + fmtUSD(marginalCost);
+    document.getElementById('outOpsCost').textContent = '−' + fmtUSD(opsCost);
+    document.getElementById('outNetMargin').textContent = `${fmtUSD(netMargin)} (${marginPct}%)`;
+  }
+
+  Object.values(inputs).forEach(el => el.addEventListener('input', () => {
+    document.querySelectorAll('.preset-row .btn').forEach(b => b.classList.remove('active'));
+    updateCalc();
+  }));
+
+  document.querySelectorAll('.preset-row .btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const p = presets[btn.dataset.preset];
+      inputs.buyers.value = p.buyers;
+      inputs.mpb.value = p.mpb;
+      inputs.ppm.value = p.ppm;
+      inputs.stipend.value = p.stipend;
+      inputs.blocks.value = p.blocks;
+      inputs.noshow.value = p.noshow;
+      document.querySelectorAll('.preset-row .btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      updateCalc();
+    });
+  });
+
+  // Initialize with pilot preset
+  document.querySelector('[data-preset="pilot"]').click();
+</script>
+
+</body>
+</html>
